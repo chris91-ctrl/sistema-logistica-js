@@ -1,0 +1,112 @@
+   *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+        body {
+          font-family: sans-serif; 
+          padding: 20px; 
+          line-height: 1.6;}
+        .container { 
+          max-width: 400px; 
+          margin: 15px auto; 
+          border: 1px solid #ccc; 
+          padding: 20px; 
+          border-radius: 8px;
+        }
+        input { 
+          width: 100%; 
+          margin-bottom: 10px; 
+          padding: 8px; 
+          box-sizing: border-box; 
+        }
+
+        button { 
+          width: 100%; 
+          padding: 10px; 
+          background: #28a745; 
+          color: white; 
+          border: none; 
+          cursor: pointer; 
+        }
+        #resultado { 
+          margin-top: 20px; 
+          padding: 10px; 
+          border-radius: 4px; 
+        }
+        .error { 
+          background: #f8d7da; 
+          color: #721c24; 
+        }
+        .exito { 
+          background: #d4edda; 
+          color: #155724; 
+        }
+
+        #listaEnvios li {
+        background: #f4f4f4;
+        margin: 10px 0;
+        padding: 15px;
+        border-radius: 8px;
+        list-style: none;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .peso-pesado {
+            border-left: 8px solid #e74c3c; /* Rojo para paquetes pesados */
+        }
+
+        .boton-apagado{
+            width: 100%; padding: 10px; background: #7d7e7d; color: white; border: none; cursor: pointer; 
+            cursor: not-allowed;               /* Cambia el cursor a un círculo tachado */
+            opacity: 0.6;
+        }
+
+        .text-rojo{
+            color: red;
+        } 
+        .text-azul{
+            color: blue;
+        }
+
+
+        /* -----------------------------------------------------------
+   1. Animación de Sacudida (Shake) para Inputs Vacíos
+----------------------------------------------------------- */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  50% { transform: translateX(8px); }
+  75% { transform: translateX(-8px); }
+  100% { transform: translateX(0); }
+}
+
+/* Esta clase activa la sacudida */
+.shake-error {
+  animation: shake 0.3s ease-in-out;
+  border: 2px solid #e74c3c !important; /* Rojo intenso */
+}
+
+/* -----------------------------------------------------------
+   2. Animación de Salida (Fade-Out) para Paquetes Eliminados
+----------------------------------------------------------- */
+@keyframes fadeOutAndSlide {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    background-color: white;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px); /* Se encoge y baja */
+    background-color: #f2dede; /* Rojo pálido */
+  }
+}
+
+/* Esta clase activa la salida suave */
+.fade-out-pack {
+  animation: fadeOutAndSlide 0.5s forwards; /* 'forwards' mantiene el estado final invisible */
+}

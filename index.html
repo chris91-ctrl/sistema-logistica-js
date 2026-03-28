@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Envíos Express</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+    <h2>Nuevo Envío</h2>
+    <input type="text" id="destino" placeholder="Destino (ej. CDMX)">
+    <input type="number" id="peso" placeholder="Peso en kg">
+    <button id="btnEnviar">Enviar Paquete</button>
+
+    <div id="resultado"></div>
+</div>
+<button id="btnVaciar" class="peligro">🗑️ Vaciar Todo el Historial</button>
+
+<div id="stats">
+    <h3>Total de kilos a enviar: <span id="total-kilos">0</span> kg</h3>
+</div>
+
+<ul id="listaEnvios"></ul>
+
+
+
+
+<audio id="sonidoBus" src="bus.mp3" preload="auto"></audio>
+
+<script src="script.js"></script>
+</body>
+</html>
